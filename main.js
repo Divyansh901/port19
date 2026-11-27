@@ -196,6 +196,39 @@
   });
 
   /* ============================================
+     Brand reels pop-out (all reels)
+  ============================================ */
+  var reelsModal = document.getElementById("reelsModal");
+  var openReelsBtn = document.getElementById("openReels");
+  if (reelsModal && openReelsBtn) {
+    var closeReelsBtn = document.getElementById("reelsClose");
+    var reelsBackdrop = document.getElementById("reelsBackdrop");
+    var reelsPanel = reelsModal.querySelector(".reels-panel");
+
+    function openReels() {
+      reelsModal.classList.add("is-open");
+      reelsModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      buildEmbedThumbs(reelsModal);
+      window.setTimeout(function () { buildEmbedThumbs(reelsModal); }, 400);
+      reelsPanel.scrollTop = 0;
+      closeReelsBtn.focus();
+    }
+    function closeReels() {
+      reelsModal.classList.remove("is-open");
+      reelsModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      openReelsBtn.focus();
+    }
+    openReelsBtn.addEventListener("click", openReels);
+    closeReelsBtn.addEventListener("click", closeReels);
+    reelsBackdrop.addEventListener("click", closeReels);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && reelsModal.classList.contains("is-open")) closeReels();
+    });
+  }
+
+  /* ============================================
      Lightbox: Concert Photography gallery
   ============================================ */
   var lightbox = document.getElementById("lightbox");

@@ -972,6 +972,28 @@ a.contact__value:hover{ color:var(--accent-dim); }
   margin-top:44px;
 }
 .reels-cta .section__more{ margin-top:0; }
+.reels-open{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  font-family:var(--font-mono);
+  font-size:13px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:15px 28px;
+  border-radius:var(--radius);
+  background:var(--accent);
+  color:var(--bg);
+  border:1px solid var(--accent);
+  cursor:pointer;
+  transition:background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+}
+.reels-open:hover{ background:transparent; color:var(--text); }
+.reels-open:hover .reels-open__arrow{ transform:translateX(4px); }
+.reels-open__arrow{ display:inline-block; transition:transform .3s var(--ease); }
+@media (max-width: 480px){
+  .reels-cta .reels-open{ width:100%; justify-content:center; }
+}
 
 .modal__box--reels{
   width:min(94vw, 1040px);
