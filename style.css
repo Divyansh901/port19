@@ -1051,3 +1051,6 @@ a.contact__value:hover{ color:var(--accent-dim); }
   .contact__card-sub{ font-size:11px; overflow-wrap:normal; }
   .contact__card-arrow{ display:none; }
 }
+
+/* gap between a reels grid and a following landscape grid inside one section */
+.grid--gap-top{ margin-top:22px; }

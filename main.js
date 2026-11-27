@@ -240,14 +240,10 @@
 
 
   /* ============================================
-     Short Form: "all reels" pop-out
+     Instagram thumbnails
      (thumbnails for reels without a local image are
       pulled live from Instagram's own embed page)
   ============================================ */
-  var reelsModal = document.getElementById("reelsModal");
-  var reelsOpenBtn = document.getElementById("reelsOpen");
-  var reelsBackdrop = document.getElementById("reelsBackdrop");
-  var reelsCloseBtn = document.getElementById("reelsClose");
   var EMBED_W = 326; // Instagram embed's native width
   var EMBED_ZOOM = 1.18; // slight zoom so header/footer are cropped out
   var EMBED_HEADER = 62; // px height of the embed's header bar
@@ -306,58 +302,23 @@
     });
   }
 
-  var reelsTrigger = null;
-
-  function openReels() {
-    reelsTrigger = document.activeElement;
-    reelsModal.classList.add("is-open");
-    reelsModal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-    var panel = reelsModal.querySelector(".reels-panel");
-    if (panel) panel.scrollTop = 0;
-    [80, 250, 500].forEach(function (delay) {
-      window.setTimeout(function () {
-        if (reelsModal.classList.contains("is-open") && document.activeElement !== reelsCloseBtn) {
-          reelsCloseBtn.focus({ preventScroll: true });
-        }
-      }, delay);
-    });
-    window.requestAnimationFrame(function () { buildEmbedThumbs(reelsModal); });
-  }
-
-  function closeReels() {
-    reelsModal.classList.remove("is-open");
-    reelsModal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    document.documentElement.style.overflow = "";
-    if (reelsTrigger && reelsTrigger.focus) reelsTrigger.focus({ preventScroll: true });
-  }
-
-  // Instagram items in the Long Form grid get their previews on load
-  // (built on load, again when scrolled into view, and on resize, so a card
-  //  that had no width yet or whose first request failed still gets its thumbnail)
-  function buildFilmThumbs() { buildEmbedThumbs(document.getElementById("films")); }
+  // Instagram thumbnails: built on load, again after a moment, when a section
+  // scrolls into view, and on resize, so a card that had no width yet or whose
+  // first request failed still gets its thumbnail.
+  function buildAllThumbs() { buildEmbedThumbs(document); }
   window.addEventListener("load", function () {
-    buildFilmThumbs();
-    window.setTimeout(buildFilmThumbs, 1500);
+    buildAllThumbs();
+    window.setTimeout(buildAllThumbs, 1500);
   });
-  var filmsSection = document.getElementById("films");
-  if (filmsSection) {
-    new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) buildFilmThumbs();
-    }, { threshold: 0.05 }).observe(filmsSection);
-  }
-  window.addEventListener("resize", buildFilmThumbs);
-
-  if (reelsOpenBtn) reelsOpenBtn.addEventListener("click", openReels);
-  reelsBackdrop.addEventListener("click", closeReels);
-  reelsCloseBtn.addEventListener("click", closeReels);
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && reelsModal.classList.contains("is-open")) {
-      closeReels();
-    }
+  var thumbObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) buildEmbedThumbs(entry.target);
+    });
+  }, { threshold: 0.05 });
+  document.querySelectorAll("#brand, #events").forEach(function (sec) {
+    thumbObserver.observe(sec);
   });
+  window.addEventListener("resize", buildAllThumbs);
 
   /* ============================================
      Smooth-scroll for in-page nav links (with mobile close)
